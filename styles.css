@@ -13,7 +13,7 @@
 body {
   font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
   line-height: 1.6;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 3.5rem;
   color: var(--text-color);
@@ -35,8 +35,8 @@ header {
 }
 
 .header-image img {
-  width: 250px;
-  height: 280px;
+  width: 190px;
+  height: 227px;
   object-fit: cover;
 
   border: 2px solid var(--border-color);
