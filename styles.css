@@ -15,7 +15,7 @@ body {
   line-height: 1.6;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 3.5rem;
   color: var(--text-color);
   background-color: var(--bg-color);
   font-weight: 300;
@@ -35,10 +35,10 @@ header {
 }
 
 .header-image img {
-  width: 130px;
-  height: 130px;
+  width: 250px;
+  height: 280px;
   object-fit: cover;
-  border-radius: 50%;
+
   border: 2px solid var(--border-color);
   transition: transform var(--transition-time) ease, box-shadow var(--transition-time) ease;
 }
@@ -109,7 +109,8 @@ nav a:hover,
 .award-item,
 .service-category,
 .misc-item,
-.news-list li {
+.news-list li,
+.education-item {
   transition: transform var(--transition-time) ease;
 }
 
@@ -117,7 +118,8 @@ nav a:hover,
 .award-item:hover,
 .service-category:hover,
 .misc-item:hover,
-.news-list li:hover {
+.news-list li:hover,
+.education-item:hover {
   transform: translateX(var(--animation-offset));
 }
 
@@ -333,6 +335,166 @@ section {
   border-left-color: var(--accent-color);
 }
 
+/* Education section — minimal, quiet hierarchy: degree leads, year is a
+   small accent-colored tag, school sits underneath in muted italics. */
+.education-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.education-item:last-child {
+  border-bottom: none;
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.education-degree {
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--text-color);
+  letter-spacing: -0.01em;
+}
+
+.education-year {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  white-space: nowrap;
+}
+
+.education-school {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+.education-item p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.4rem 0 0;
+}
+
+/* Experience section (Academic / Industry) */
+.experience-item {
+  margin-bottom: 1.5rem;
+}
+
+.experience-item:last-child {
+  margin-bottom: 0;
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.experience-role {
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--text-color);
+}
+
+.experience-year {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  white-space: nowrap;
+}
+
+.experience-location {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 0.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-item ul {
+  margin: 0.4rem 0 0;
+}
+
+.experience-item li {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+/* Publications (simple category list version) */
+.publication-category {
+  margin-bottom: 1.25rem;
+}
+
+.publication-category:last-child {
+  margin-bottom: 0;
+}
+
+.publication-title {
+  font-weight: 500;
+  color: var(--accent-color);
+  margin-bottom: 0.35rem;
+}
+
+/* Projects */
+.project-item {
+  margin-bottom: 1.5rem;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.project-title {
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--text-color);
+}
+
+.project-stack {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.project-item ul {
+  margin: 0.4rem 0 0;
+}
+
+.project-item li {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+/* Skills */
+.skill-category {
+  margin-bottom: 1rem;
+}
+
+.skill-title {
+  font-weight: 500;
+  color: var(--accent-color);
+  margin-bottom: 0.25rem;
+}
+
 /* Services and misc */
 .service-title {
   font-weight: 500;
@@ -461,12 +623,20 @@ strong {
     justify-content: center;
   }
 
+  .education-header,
+  .experience-header,
+  .project-header {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
   /* Disable right-moving hover animations on mobile */
   .publication-item:hover,
   .award-item:hover,
   .service-category:hover,
   .misc-item:hover,
   .news-list li:hover,
+  .education-item:hover,
   nav a:hover,
   .social-links-header a:hover,
   .pub-links a:hover {
